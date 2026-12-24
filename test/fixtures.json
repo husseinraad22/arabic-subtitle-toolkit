@@ -1,0 +1,60 @@
+{
+  "about": "Language-neutral cases, so ports of this toolkit can run the same tests.",
+  "encodings": [
+    { "encoding": "windows-1256", "hex": "c7e1d3e1c7e320dae1eddfe3", "text": "السلام عليكم" },
+    { "encoding": "iso-8859-6", "hex": "c7e4d3e4c7e520d9e4eae3e5", "text": "السلام عليكم" },
+    { "encoding": "windows-1255", "hex": "f9ece5ed20f2e5eced", "text": "שלום עולם" },
+    { "encoding": "windows-1252", "hex": "c76120612065746520747265732062e96e6566697175652c20c06d65", "text": "Ça a ete tres bénefique, Àme" }
+  ],
+  "mojibake": [
+    { "input": "ÇáÓáÇã Úáíßã", "output": "السلام عليكم" },
+    { "input": "Ø§Ù„Ø³Ù„Ø§Ù…", "output": "السلام" },
+    { "input": "ط§ظ„ط³ظ„ط§ظ…", "output": "السلام" },
+    { "input": "ùìåí òåìí", "output": "שלום עולם" },
+    { "input": "السلام عليكم", "output": "السلام عليكم" },
+    { "input": "فقط؟", "output": "فقط؟" },
+    { "input": "ط؟", "output": "ط؟" },
+    { "input": "گچ پژ ی", "output": "گچ پژ ی" },
+    { "input": "שלום", "output": "שלום" },
+    { "input": "Ça a été très bien là-bas, Zoë", "output": "Ça a été très bien là-bas, Zoë" },
+    { "input": "À bientôt", "output": "À bientôt" }
+  ],
+  "roundTrips": [
+    { "logical": "مرحبا.", "legacy": ".مرحبا" },
+    { "logical": "- مرحبا.", "legacy": ".مرحبا -" },
+    { "logical": "-مرحبا!", "legacy": "!مرحبا-" },
+    { "logical": "مرحبا...", "legacy": "...مرحبا" },
+    { "logical": "مرحبا؟!", "legacy": "!مرحبا؟" },
+    { "logical": "<i>مرحبا.</i>", "legacy": "<i>.مرحبا</i>" },
+    { "logical": "{\\an8}<i>مرحبا.</i>", "legacy": "{\\an8}<i>.مرحبا</i>" },
+    { "logical": "<i>أول.\nثان!</i>", "legacy": "<i>.أول\n!ثان</i>" },
+    { "logical": "ولد عام 1990.", "legacy": ".ولد عام 1990" },
+    { "logical": "שלום?", "legacy": "?שלום" }
+  ],
+  "toLogical": [
+    { "from": "legacy", "input": ".مرحبا</i>", "output": "مرحبا.</i>" },
+    { "from": "legacy", "input": ".<i>مرحبا</i>", "output": "<i>مرحبا.</i>" },
+    { "from": "legacy", "input": "؟كيف حالك", "output": "كيف حالك؟" },
+    { "from": "legacy", "input": "مرحبا.", "output": "مرحبا." },
+    { "from": "logical", "input": ".مرحبا", "output": "مرحبا." },
+    { "from": "logical", "input": "\u200F.مرحبا", "output": "\u200Fمرحبا." },
+    { "from": "logical", "input": "...ثم رحل", "output": "...ثم رحل" },
+    { "from": "logical", "input": "لكنني -", "output": "لكنني -" },
+    { "from": "legacy", "input": ".NET", "output": ".NET" },
+    { "from": "legacy", "input": "Hello.", "output": "Hello." },
+    { "from": "legacy", "input": "", "output": "" },
+    { "from": "legacy", "input": "...", "output": "..." }
+  ],
+  "detect": [
+    { "texts": ["مرحبا.", "كيف حالك؟", "نعم!", "...ثم رحل"], "order": "logical" },
+    { "texts": [".مرحبا", "!نعم -", "...حسنا"], "order": "legacy" },
+    { "texts": [".مرحبا", "نعم."], "order": "unclear" },
+    { "texts": [".مرحبا"], "order": "unclear" },
+    { "texts": ["Hello.", "...", "كيف حالك؟"], "order": "unclear" }
+  ],
+  "plain": [
+    { "input": "{\\an8}<i>مرحبا</i> &amp; <font color=\"red\">x</font>", "output": "مرحبا & x" },
+    { "input": "&rlm;a&#39;b&#x27;c &quot;d&quot; AT&T;", "output": "\u200Fa'b'c \"d\" AT&T;" },
+    { "input": "1 < 2 > 0 <3", "output": "1 < 2 > 0 <3" }
+  ]
+}
