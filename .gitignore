@@ -1,0 +1,6 @@
+node_modules/
+*.fixed.srt
+*.fixed.vtt
+kotlin/build/
+kotlin/.gradle/
+kotlin/.kotlin/

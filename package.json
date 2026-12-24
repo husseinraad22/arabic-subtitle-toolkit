@@ -1,0 +1,41 @@
+{
+  "name": "arabic-subtitle-toolkit",
+  "version": "0.2.0",
+  "description": "Repair Arabic subtitles: encoding, punctuation order, timing, and SRT/VTT conversion.",
+  "type": "module",
+  "main": "src/index.js",
+  "types": "src/index.d.ts",
+  "exports": {
+    "types": "./src/index.d.ts",
+    "default": "./src/index.js"
+  },
+  "bin": {
+    "arsub": "bin/arsub.js"
+  },
+  "files": [
+    "bin",
+    "src"
+  ],
+  "scripts": {
+    "test": "node --test test/toolkit.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "arabic",
+    "subtitles",
+    "srt",
+    "vtt",
+    "rtl",
+    "encoding",
+    "mojibake",
+    "windows-1256"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/husseinraad22/arabic-subtitle-toolkit.git"
+  },
+  "author": "Hussein Raad",
+  "license": "MIT"
+}
